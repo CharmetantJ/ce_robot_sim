@@ -1,0 +1,88 @@
+# ===== IBVS batch launched 2026-12-05 13:38:09 =====
+# desired images : /home/justin/catkin_ws/src/robot_sim/experiment/compound_eye/Desired_imgs_scene1/desired_frame<N>.png
+# stop criterion : IMAGE_ERROR (< 3.000000 px), max iterations 100
+# format: run | scenario | mode | CONVERGED (iterations=N) or FAILED (reason=...)
+run 01/20 | scenario 0 | analytical | FAILED (reason=move_command_failed_x5)
+run 02/20 | scenario 0 | learned    | CONVERGED (iterations=24)
+run 03/20 | scenario 1 | analytical | CONVERGED (iterations=20)
+run 04/20 | scenario 1 | learned    | CONVERGED (iterations=16)
+run 05/20 | scenario 2 | analytical | CONVERGED (iterations=61)
+run 06/20 | scenario 2 | learned    | CONVERGED (iterations=18)
+run 07/20 | scenario 3 | analytical | CONVERGED (iterations=13)
+run 08/20 | scenario 3 | learned    | CONVERGED (iterations=12)
+run 09/20 | scenario 4 | analytical | CONVERGED (iterations=15)
+run 10/20 | scenario 4 | learned    | CONVERGED (iterations=12)
+run 11/20 | scenario 5 | analytical | FAILED (reason=move_command_failed_x5)
+run 12/20 | scenario 5 | learned    | CONVERGED (iterations=11)
+run 13/20 | scenario 6 | analytical | FAILED (reason=move_command_failed_x5)
+run 14/20 | scenario 6 | learned    | FAILED (reason=max_iterations_reached)
+run 15/20 | scenario 7 | analytical | FAILED (reason=move_command_failed_x5)
+run 16/20 | scenario 7 | learned    | CONVERGED (iterations=26)
+run 17/20 | scenario 8 | analytical | FAILED (reason=move_command_failed_x5)
+run 18/20 | scenario 8 | learned    | CONVERGED (iterations=9)
+run 19/20 | scenario 9 | analytical | FAILED (reason=move_command_failed_x5)
+run 20/20 | scenario 9 | learned    | CONVERGED (iterations=85)
+
+# --- summary ---
+# analytical: 4/10 converged, mean iterations to convergence = 27.2
+# learned: 9/10 converged, mean iterations to convergence = 23.7
+
+
+# ===== IBVS batch launched 2026-12-07 00:19:10 =====
+# desired images : /home/justin/catkin_ws/src/robot_sim/experiment/compound_eye/Desired_imgs_scene2/desired_frame<N>.png
+# stop criterion : IMAGE_ERROR (< 3.000000 px), max iterations 100
+# format: run | scenario | mode | CONVERGED (iterations=N) or FAILED (reason=...)
+run 01/20 | scenario 0 | analytical | FAILED (reason=stuck_frame_unchanged (last issue: no_valid_features))
+run 02/20 | scenario 0 | learned    | FAILED (reason=max_iterations_reached)
+run 03/20 | scenario 1 | analytical | FAILED (reason=max_iterations_reached)
+run 04/20 | scenario 1 | learned    | CONVERGED (iterations=16)
+run 05/20 | scenario 2 | analytical | CONVERGED (iterations=24)
+run 06/20 | scenario 2 | learned    | CONVERGED (iterations=17)
+run 07/20 | scenario 3 | analytical | CONVERGED (iterations=29)
+run 08/20 | scenario 3 | learned    | CONVERGED (iterations=12)
+run 09/20 | scenario 4 | analytical | CONVERGED (iterations=23)
+run 10/20 | scenario 4 | learned    | CONVERGED (iterations=12)
+run 11/20 | scenario 5 | analytical | FAILED (reason=max_iterations_reached)
+run 12/20 | scenario 5 | learned    | CONVERGED (iterations=11)
+run 13/20 | scenario 6 | analytical | FAILED (reason=stuck_frame_unchanged (last issue: no_valid_features))
+run 14/20 | scenario 6 | learned    | FAILED (reason=initial_pose_move_failed)
+run 15/20 | scenario 7 | analytical | FAILED (reason=stuck_frame_unchanged (last issue: no_valid_features))
+run 16/20 | scenario 7 | learned    | CONVERGED (iterations=28)
+run 17/20 | scenario 8 | analytical | CONVERGED (iterations=10)
+run 18/20 | scenario 8 | learned    | CONVERGED (iterations=9)
+run 19/20 | scenario 9 | analytical | FAILED (reason=max_iterations_reached)
+run 20/20 | scenario 9 | learned    | CONVERGED (iterations=11)
+
+# --- summary ---
+# analytical: 4/10 converged, mean iterations to convergence = 21.5
+# learned: 8/10 converged, mean iterations to convergence = 14.5
+
+
+# ===== IBVS batch launched 2026-12-08 09:39:05 =====
+# desired images : /home/justin/catkin_ws/src/robot_sim/experiment/compound_eye/Desired_imgs_scene3/desired_frame<N>.png
+# stop criterion : IMAGE_ERROR (< 3.000000 px), max iterations 100
+# format: run | scenario | mode | CONVERGED (iterations=N) or FAILED (reason=...)
+run 01/20 | scenario 0 | analytical | FAILED (reason=move_command_failed_x5)
+run 02/20 | scenario 0 | learned    | CONVERGED (iterations=31)
+run 03/20 | scenario 1 | analytical | CONVERGED (iterations=21)
+run 04/20 | scenario 1 | learned    | CONVERGED (iterations=13)
+run 05/20 | scenario 2 | analytical | CONVERGED (iterations=38)
+run 06/20 | scenario 2 | learned    | CONVERGED (iterations=18)
+run 07/20 | scenario 3 | analytical | CONVERGED (iterations=29)
+run 08/20 | scenario 3 | learned    | CONVERGED (iterations=11)
+run 09/20 | scenario 4 | analytical | CONVERGED (iterations=37)
+run 10/20 | scenario 4 | learned    | CONVERGED (iterations=14)
+run 11/20 | scenario 5 | analytical | FAILED (reason=max_iterations_reached)
+run 12/20 | scenario 5 | learned    | CONVERGED (iterations=11)
+run 13/20 | scenario 6 | analytical | FAILED (reason=move_command_failed_x5)
+run 14/20 | scenario 6 | learned    | CONVERGED (iterations=66)
+run 15/20 | scenario 7 | analytical | FAILED (reason=stuck_frame_unchanged (last issue: no_valid_features))
+run 16/20 | scenario 7 | learned    | CONVERGED (iterations=27)
+run 17/20 | scenario 8 | analytical | FAILED (reason=move_command_failed_x5)
+run 18/20 | scenario 8 | learned    | CONVERGED (iterations=9)
+run 19/20 | scenario 9 | analytical | CONVERGED (iterations=14)
+run 20/20 | scenario 9 | learned    | CONVERGED (iterations=12)
+
+# --- summary ---
+# analytical: 5/10 converged, mean iterations to convergence = 27.8
+# learned: 10/10 converged, mean iterations to convergence = 21.2

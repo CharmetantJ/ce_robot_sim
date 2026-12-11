@@ -1,0 +1,22 @@
+// checkerboard.material
+// OGRE material script for the Gazebo checkerboard model.
+// References the checkerboard.png texture in the textures/ folder.
+
+material Checkerboard/Diffuse
+{
+    technique
+    {
+        pass
+        {
+            ambient  1.0 1.0 1.0 1.0
+            diffuse  1.0 1.0 1.0 1.0
+            specular 0.0 0.0 0.0 1.0
+
+            texture_unit
+            {
+                texture checkerboard.png
+                filtering trilinear
+            }
+        }
+    }
+}

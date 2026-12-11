@@ -1,0 +1,11 @@
+For Figure_1:
+- Translation: [-0.082, 0.891, 1.194]
+- Rotation: in Quaternion [0.004, 0.921, 0.389, -0.013]
+            in RPY (radian) [2.342, -0.027, -3.138]
+            in RPY (degree) [134.215, -1.573, -179.816]
+            
+For Figure_2:
+- Translation: [-0.090, 0.895, 1.194]
+- Rotation: in Quaternion [0.003, 0.921, 0.389, -0.007]
+            in RPY (radian) [2.342, -0.015, 3.141]
+            in RPY (degree) [134.165, -0.884, 179.960]

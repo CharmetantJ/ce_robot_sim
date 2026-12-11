@@ -1,0 +1,36 @@
+<!-- compound_eye.launch
+     ==================
+     Launches the full compound-eye simulation on top of the existing
+     robot_sim environment.
+
+     Usage:
+       # First start the robot + Gazebo (your existing launch):
+       roslaunch yixiuge_ur10_moveit_config yixiuge_ur_moveit.launch
+
+       # Then start the compound eye compositor:
+       roslaunch robot_sim compound_eye.launch
+
+     The compositor will wait until all 91 cameras have published at least
+     one frame, then start publishing the composite image on:
+       /compound_eye/composite_image
+
+     To visualise in RViz: add an Image display pointing at that topic.
+     To visualise with rqt_image_view:
+       rosrun rqt_image_view rqt_image_view /compound_eye/composite_image
+-->
+<launch>
+
+  <!-- ── compound eye compositor node ──────────────────────────────────── -->
+  <node name="compound_eye_compositor"
+        pkg="robot_sim"
+        type="compound_eye_compositor"
+        output="screen"
+        respawn="true"
+        respawn_delay="0.1">
+    <!--
+      If you want to tune parameters at launch time, expose them here and
+      read them in the node with nh.param<...>("barrel_k", BARREL_K, 0.3).
+    -->
+  </node>
+
+</launch>

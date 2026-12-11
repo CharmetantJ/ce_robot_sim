@@ -1,0 +1,6 @@
+# Python 3.8 (Ubuntu 20.04 / ROS Noetic). ROS packages (rospy, cv_bridge) come from apt, not pip.
+torch>=1.13
+numpy<1.25
+h5py>=3.0
+pyyaml>=5.3
+opencv-python-headless   # only for scripts/ros_L_node.py (reading the desired PNG); the system cv2 from ROS also works

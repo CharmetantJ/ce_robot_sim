@@ -1,0 +1,497 @@
+<?xml version="1.0" ?>
+<sdf version='1.6'>
+  <world name='default'>
+
+    <!-- ── lighting (unchanged) ─────────────────────────────────────────── -->
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose frame=''>0 0 10 0 -0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.5 -1</direction>
+    </light>
+
+    <light name='light1' type='spot'>
+      <pose frame=''>0 0 2.5 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>0 0 -1</direction>
+      <attenuation>
+        <range>10</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <spot>
+        <inner_angle>0.8</inner_angle>
+        <outer_angle>1.4</outer_angle>
+        <falloff>1</falloff>
+      </spot>
+    </light>
+
+    <light name='light2' type='spot'>
+      <pose frame=''>0.5 0.5 2.0 -0.3 0 0</pose>
+      <diffuse>0.6 0.6 0.7 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0 0.2 -1</direction>
+      <attenuation>
+        <range>10</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <spot>
+        <inner_angle>0.6</inner_angle>
+        <outer_angle>1.2</outer_angle>
+        <falloff>1</falloff>
+      </spot>
+    </light>
+
+    <!-- ── ground plane (unchanged) ─────────────────────────────────────── -->
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name='visual'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ── table (unchanged) ────────────────────────────────────────────── -->
+    <model name='table'>
+      <static>1</static>
+      <pose frame=''>0 1.5 0.648 0 0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <box><size>1.5 0.8 0.03</size></box>
+          </geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box><size>1.5 0.8 0.03</size></box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.35 0.15 1</ambient>
+            <diffuse>0.55 0.35 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ════════════════════════════════════════════════════════════════════
+         SCENE OBJECTS  (composition #4 — "Spectrum")
+         Same working volume as scenes 1–3
+         (x ∈ [-0.30, 0.30], y ∈ [1.15, 1.68], z ∈ [0.66, 0.79]),
+         with 16 semantic objects (17 SDF models, matching the
+         pedestal+sphere convention of the earlier scenes) and a
+         full-spectrum palette:
+
+           crimson  → coral   → amber   → lemon   → chartreuse
+           → emerald → teal   → turquoise → sky-blue → cobalt
+           → indigo → violet  → magenta → rose
+           → pearl-white → charcoal
+
+         Each adjacent pair differs by ~30° of hue, so no two
+         objects are visually confusable under either of the two
+         spotlights. Metals (pearl disc, charcoal plate, indigo
+         cylinder) have high specular; matte colors have low
+         specular; the palette therefore has variation in both
+         hue and gloss.
+
+         Table top surface is at z = 0.663; every object sits on it.
+         ════════════════════════════════════════════════════════════════════ -->
+
+    <!-- ── 1. Crimson large sphere (foreground-left anchor) ──────────────── -->
+    <model name='sphere_crimson'>
+      <static>1</static>
+      <pose>-0.10 1.22 0.718 0 0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><sphere><radius>0.055</radius></sphere></geometry>
+          <material>
+            <ambient>0.75 0.10 0.15 1</ambient>
+            <diffuse>0.75 0.10 0.15 1</diffuse>
+            <specular>0.45 0.20 0.20 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><sphere><radius>0.055</radius></sphere></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 2. Coral cylinder can (mid-left) ──────────────────────────────── -->
+    <model name='cylinder_coral'>
+      <static>1</static>
+      <pose>-0.25 1.34 0.703 0 0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><cylinder><radius>0.04</radius><length>0.08</length></cylinder></geometry>
+          <material>
+            <ambient>0.95 0.45 0.35 1</ambient>
+            <diffuse>0.95 0.45 0.35 1</diffuse>
+            <specular>0.30 0.20 0.20 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><cylinder><radius>0.04</radius><length>0.08</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 3. Amber cube, tilted (mid-back-right) ────────────────────────── -->
+    <model name='cube_amber'>
+      <static>1</static>
+      <pose>0.20 1.42 0.695 0.10 0.10 0.50</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+          <material>
+            <ambient>0.98 0.68 0.15 1</ambient>
+            <diffuse>0.98 0.68 0.15 1</diffuse>
+            <specular>0.45 0.35 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 4. Lemon sphere (foreground-right) ────────────────────────────── -->
+    <model name='sphere_lemon'>
+      <static>1</static>
+      <pose>0.26 1.22 0.698 0 0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><sphere><radius>0.035</radius></sphere></geometry>
+          <material>
+            <ambient>0.95 0.92 0.15 1</ambient>
+            <diffuse>0.95 0.92 0.15 1</diffuse>
+            <specular>0.60 0.60 0.20 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><sphere><radius>0.035</radius></sphere></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 5. Chartreuse tall thin cylinder (background-far-left) ───────── -->
+    <model name='cylinder_chartreuse'>
+      <static>1</static>
+      <pose>-0.28 1.55 0.733 0 0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><cylinder><radius>0.012</radius><length>0.14</length></cylinder></geometry>
+          <material>
+            <ambient>0.65 0.90 0.20 1</ambient>
+            <diffuse>0.65 0.90 0.20 1</diffuse>
+            <specular>0.35 0.45 0.15 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><cylinder><radius>0.012</radius><length>0.14</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 6. Emerald sphere on grey pedestal (background-centre) ───────── -->
+    <model name='pedestal_emerald'>
+      <static>1</static>
+      <pose>0.02 1.58 0.688 0 0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material>
+            <ambient>0.35 0.35 0.38 1</ambient>
+            <diffuse>0.35 0.35 0.38 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <model name='sphere_emerald'>
+      <static>1</static>
+      <pose>0.02 1.58 0.748 0 0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><sphere><radius>0.035</radius></sphere></geometry>
+          <material>
+            <ambient>0.05 0.65 0.40 1</ambient>
+            <diffuse>0.05 0.65 0.40 1</diffuse>
+            <specular>0.55 0.85 0.60 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><sphere><radius>0.035</radius></sphere></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 7. Teal cube (foreground-centre) ──────────────────────────────── -->
+    <model name='cube_teal'>
+      <static>1</static>
+      <pose>0.14 1.22 0.688 0 0 0.35</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material>
+            <ambient>0.08 0.60 0.62 1</ambient>
+            <diffuse>0.08 0.60 0.62 1</diffuse>
+            <specular>0.30 0.55 0.55 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 8. Turquoise cylinder can (back-right) ────────────────────────── -->
+    <model name='cylinder_turquoise'>
+      <static>1</static>
+      <pose>0.25 1.52 0.713 0 0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><cylinder><radius>0.04</radius><length>0.10</length></cylinder></geometry>
+          <material>
+            <ambient>0.15 0.78 0.85 1</ambient>
+            <diffuse>0.15 0.78 0.85 1</diffuse>
+            <specular>0.50 0.80 0.85 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><cylinder><radius>0.04</radius><length>0.10</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 9. Sky-blue flat plate (centre-back, rotated) ─────────────────── -->
+    <model name='plate_sky_blue'>
+      <static>1</static>
+      <pose>-0.10 1.48 0.673 0 0 0.35</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>0.18 0.12 0.02</size></box></geometry>
+          <material>
+            <ambient>0.42 0.68 0.90 1</ambient>
+            <diffuse>0.42 0.68 0.90 1</diffuse>
+            <specular>0.40 0.55 0.65 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>0.18 0.12 0.02</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 10. Cobalt tall box (back-right) ──────────────────────────────── -->
+    <model name='box_cobalt_tall'>
+      <static>1</static>
+      <pose>0.15 1.60 0.733 0 0 0.20</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>0.05 0.06 0.14</size></box></geometry>
+          <material>
+            <ambient>0.08 0.22 0.72 1</ambient>
+            <diffuse>0.08 0.22 0.72 1</diffuse>
+            <specular>0.25 0.35 0.60 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>0.05 0.06 0.14</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 11. Indigo thin cylinder (far back-right) ─────────────────────── -->
+    <model name='cylinder_indigo'>
+      <static>1</static>
+      <pose>0.20 1.65 0.723 0 0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><cylinder><radius>0.012</radius><length>0.12</length></cylinder></geometry>
+          <material>
+            <ambient>0.30 0.15 0.55 1</ambient>
+            <diffuse>0.30 0.15 0.55 1</diffuse>
+            <specular>0.55 0.35 0.75 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><cylinder><radius>0.012</radius><length>0.12</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 12. Violet cube, tilted (mid-centre) ──────────────────────────── -->
+    <model name='cube_violet'>
+      <static>1</static>
+      <pose>0.10 1.38 0.700 0.15 0.10 0.40</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+          <material>
+            <ambient>0.55 0.20 0.78 1</ambient>
+            <diffuse>0.55 0.20 0.78 1</diffuse>
+            <specular>0.40 0.20 0.50 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 13. Magenta coin standing on edge (foreground-left) ───────────── -->
+    <model name='disc_magenta'>
+      <static>1</static>
+      <pose>-0.22 1.20 0.713 1.5708 0 0.30</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><cylinder><radius>0.05</radius><length>0.012</length></cylinder></geometry>
+          <material>
+            <ambient>0.85 0.10 0.72 1</ambient>
+            <diffuse>0.85 0.10 0.72 1</diffuse>
+            <specular>0.45 0.20 0.40 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><cylinder><radius>0.05</radius><length>0.012</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 14. Rose small sphere (mid-centre) ────────────────────────────── -->
+    <model name='sphere_rose'>
+      <static>1</static>
+      <pose>-0.05 1.38 0.693 0 0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><sphere><radius>0.03</radius></sphere></geometry>
+          <material>
+            <ambient>0.95 0.55 0.65 1</ambient>
+            <diffuse>0.95 0.55 0.65 1</diffuse>
+            <specular>0.50 0.30 0.35 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><sphere><radius>0.03</radius></sphere></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 15. Pearl-white coin standing on edge (foreground-centre) ─────── -->
+    <model name='disc_pearl'>
+      <static>1</static>
+      <pose>0.05 1.20 0.708 1.5708 0 0.20</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><cylinder><radius>0.045</radius><length>0.012</length></cylinder></geometry>
+          <material>
+            <ambient>0.92 0.90 0.85 1</ambient>
+            <diffuse>0.92 0.90 0.85 1</diffuse>
+            <specular>0.85 0.85 0.80 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><cylinder><radius>0.045</radius><length>0.012</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── 16. Charcoal flat plate (mid-back-left, rotated) ──────────────── -->
+    <model name='plate_charcoal'>
+      <static>1</static>
+      <pose>-0.20 1.62 0.6705 0 0 0.40</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>0.14 0.10 0.015</size></box></geometry>
+          <material>
+            <ambient>0.15 0.15 0.18 1</ambient>
+            <diffuse>0.15 0.15 0.18 1</diffuse>
+            <specular>0.30 0.30 0.35 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>0.14 0.10 0.015</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── back wall panel (unchanged) ──────────────────────────────────── -->
+    <model name='back_wall'>
+      <static>1</static>
+      <pose>0.0 1.85 0.95 0 0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry><box><size>3.0 0.02 3.0</size></box></geometry>
+          <material>
+            <ambient>0.85 0.82 0.75 1</ambient>
+            <diffuse>0.85 0.82 0.75 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry><box><size>1.0 0.02 0.6</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- ── physics (unchanged) ──────────────────────────────────────────── -->
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <physics name='default_physics' default='0' type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+
+    <!-- ── GUI camera (unchanged) ───────────────────────────────────────── -->
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose frame=''>-2.38753 1.50057 2.45966 0 0.479642 -0.471808</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+
+  </world>
+</sdf>

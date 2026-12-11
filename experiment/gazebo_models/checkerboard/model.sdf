@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!--
+  checkerboard/model.sdf
+  ======================
+  A flat checkerboard board for camera calibration in Gazebo.
+
+  Dimensions:
+    8 columns × 7 rows of squares (→ 7×6 inner corners for OpenCV)
+    Square size: 30mm
+    Total board size: 240mm × 210mm
+    Thickness: 5mm
+
+  The checkerboard pattern is applied as a texture via a PNG material.
+  The board lies flat in the XY plane, with its centre at the link origin.
+  The normal vector points along +Z.
+
+  To orient the board face-on toward the robot camera, set its pose in the
+  world file or via /gazebo/set_model_state so that the board's +Z points
+  toward the compound eye.
+
+  IMPORTANT: the checkerboard_texture.png file must be placed alongside
+  this model.sdf (in the same checkerboard/ directory). See model.config.
+-->
+<sdf version="1.6">
+  <model name="checkerboard">
+
+    <static>true</static>
+
+    <link name="checkerboard_link">
+
+      <inertial>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>0.001</ixx> <ixy>0</ixy> <ixz>0</ixz>
+          <iyy>0.001</iyy> <iyz>0</iyz>
+          <izz>0.001</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="checkerboard_visual">
+        <geometry>
+          <!-- 8 cols × 30mm = 0.24m wide, 7 rows × 30mm = 0.21m tall, 5mm thick -->
+          <box>
+            <size>0.24 0.21 0.005</size>
+          </box>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://checkerboard/materials/scripts</uri>
+            <uri>model://checkerboard/materials/textures</uri>
+            <name>Checkerboard/Diffuse</name>
+          </script>
+        </material>
+      </visual>
+
+      <collision name="checkerboard_collision">
+        <geometry>
+          <box>
+            <size>0.24 0.21 0.005</size>
+          </box>
+        </geometry>
+      </collision>
+
+    </link>
+
+  </model>
+</sdf>

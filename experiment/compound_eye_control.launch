@@ -1,0 +1,88 @@
+<!-- compound_eye_control.launch -->
+<launch>
+
+  <arg name="desired_image_path"
+       default="$(env HOME)/catkin_ws/src/robot_sim/experiment/compound_eye/desired_frame.png"/>
+
+  <arg name="extrinsics_path"
+       default="$(env HOME)/catkin_ws/src/robot_sim/experiment/compound_eye/scripts/compound_eye_extrinsics.npz"/>
+
+  <arg name="control_mode" default="learned"/>   <!-- learned | analytical -->
+  <param name="control_mode" value="$(arg control_mode)"/>
+
+  <arg name="occlusion_level" default="0.0"/>
+  <param name="occlusion_level" value="$(arg occlusion_level)"/>
+
+  <arg name="occlusion_rng_seed" default="-1"/>
+  <param name="occlusion_rng_seed" value="$(arg occlusion_rng_seed)"/>
+
+  <!-- 1. Extrinsics publisher — must start before the controller -->
+  <node name="publish_extrinsics_node"
+        pkg="robot_sim"
+        type="publish_extrinsics_node.py"
+        output="screen"
+        launch-prefix="bash -c 'sleep 2 &amp;&amp; exec $0 $@' --">
+    <param name="extrinsics_path" value="$(arg extrinsics_path)"/>
+  </node>
+
+  <!-- 2. Depth estimator -->
+  <node name="depth_estimator_node"
+        pkg="robot_sim"
+        type="depth_estimator_node.py"
+        output="screen"
+        respawn="true"
+        respawn_delay="2.0"/>
+
+  <!-- 3. Feature detector -->
+  <node name="feature_detector_node"
+        pkg="robot_sim"
+        type="feature_detector_node.py"
+        output="screen"
+        respawn="true"
+        respawn_delay="2.0"/>
+  
+  <!-- 4. CE-LNet inference node. Subscribes to /compound_eye/subimages and
+         /compound_eye/features, publishes /compound_eye/learned_velocity. -->
+  <node name="ce_lnet_node"
+        pkg="robot_sim"
+        type="ce_lnet_ros_node.py"
+        output="screen"
+        respawn="true"
+        respawn_delay="2.0"
+        launch-prefix="bash -c 'source /home/justin/ce_lnet_venv/bin/activate &amp;&amp; exec $0 $@' --">
+      <param name="ros_package"   value="robot_sim"/>
+      <param name="checkpoint"
+             value="$(env HOME)/catkin_ws/src/robot_sim/experiment/compound_eye/models/best.pt"/>
+      <param name="device"        value="cpu"/>
+      <param name="lambda"        value="0.1"/>
+      <param name="damping"       value="0.01"/>
+      <param name="matrix_mode"   value="current"/>   <!-- current | desired | mean -->
+      <param name="min_features"  value="4"/>
+      <param name="subimages_topic" value="/compound_eye/subimages"/>
+      <param name="features_topic"  value="/compound_eye/features"/>
+      <param name="velocity_topic"  value="/compound_eye/learned_velocity"/>
+  </node>
+
+
+  <!-- 5. IBVS controller — starts after extrinsics node has had time to publish -->
+  <node name="compound_eye_controller"
+        pkg="robot_sim"
+        type="compound_eye_controller"
+        output="screen"
+        respawn="false"
+        launch-prefix="bash -c 'sleep 5 &amp;&amp; exec $0 $@' --">
+    <param name="desired_image_path" value="$(arg desired_image_path)"/>
+  </node>
+
+  <param name="ibvs/constant_depth" value="1.0" />
+
+  <!-- depth_estimator_node keeps running unchanged, still publishing
+       /compound_eye/depth_maps for logging purposes only -->
+
+  <node pkg="robot_sim" type="depth_comparison_logger.py"
+        name="depth_comparison_logger" output="screen">
+    <param name="log_path"
+         value="$(env HOME)/catkin_ws/src/robot_sim/experiment/compound_eye/depth_comparison_log.csv" />
+  </node>
+
+</launch>

@@ -1,0 +1,5 @@
+// Original line 9 of the file yixiuge_ur_gazebo.launch
+<arg name="world_name" default="$(find yixiuge_ur10_moveit_config)/world/grasp.world" />
+
+// Line 9 for calibration
+<arg name="world_name" default="$(find robot_sim)/experiment/compound_eye/worlds/calibration_world.world" />
