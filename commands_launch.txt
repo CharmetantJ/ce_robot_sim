@@ -1,0 +1,123 @@
+// To display again the texture of the checkerboard if it disappeared (to run before the moveit.launch)
+export GAZEBO_MODEL_PATH=~/catkin_ws/src/ce_robot_sim/experiment/compound_eye/gazebo_models:$GAZEBO_MODEL_PATH
+
+// To Initiate the simulation with only the robot
+roslaunch yixiuge_ur10_moveit_config yixiuge_ur_moveit.launch
+
+// To start the compound eye vision system linked to the robot
+roslaunch robot_sim compound_eye.launch
+
+// To display the images from the cameras
+rqt 
+// Then select Plugins>Visualizations>Image views
+
+// To display the node graph
+rqt_graph
+
+//(ONE TIME ONLY) To capture the desired frame, when the robot is at the correct position:
+rosrun robot_sim save_desired_frame.py
+
+// To start the control node that sends robot control commands to the robot
+// Choose depending on the method desired
+roslaunch robot_sim compound_eye_control.launch control_mode:=analytical
+roslaunch robot_sim compound_eye_control.launch control_mode:=learned
+
+// With occlusions: non-reproducible (random subset every cycle)
+roslaunch robot_sim compound_eye_control.launch control_mode:=analytical occlusion_level:=0.4
+
+// reproducible (same subset sequence every run)
+roslaunch robot_sim compound_eye_control.launch control_mode:=analytical occlusion_level:=0.4 occlusion_rng_seed:=42
+
+
+// To plot the evolution of errors over time:
+rosrun robot_sim error_plotter.py
+
+// To test the IBVS displacements
+rosrun robot_sim ibvs_sign_test
+// To publish a movement for the robot (when used with the IBVS displacements test?)
+rostopic pub -1 /compound_eye/test/command geometry_msgs/Twist   '{linear: {x: 0.0, y: 0.0, z: -0.03}, angular: {x: 0.0, y: 0.0, z: 0.0}}'
+
+// To print the center image and click a pixel and get its position correctly.
+rosrun robot_sim click_probe.py
+
+// To build again everything (in catkin_ws/)
+catkin_make
+
+// To generate the extrinsics file for the lenses (run once, or after any change to HEX_SIDE or FOV_SPACING_DEG)
+cd ~/catkin_ws/src/ce_robot_sim/experiment/scripts
+python3 compound_eye_extrinsics.py
+
+// To get the position of the end-effector
+rosrun tf tf_echo world tool0
+
+// To make all Python scripts executable:
+chmod +x ~/catkin_ws/src/ce_robot_sim/experiment/scripts/depth_estimator_node.py
+chmod +x ~/catkin_ws/src/ce_robot_sim/experiment/scripts/publish_extrinsics_node.py
+chmod +x ~/catkin_ws/src/ce_robot_sim/experiment/scripts/feature_detector_node.py
+chmod +x ~/catkin_ws/src/ce_robot_sim/experiment/scripts/save_desired_frame.py
+chmod +x ~/catkin_ws/src/ce_robot_sim/experiment/scripts/click_probe.py
+chmod +x ~/catkin_ws/src/ce_robot_sim/experiment/scripts/ce_lnet_ros_node.py
+
+// To test some python scripts:
+./feature_detection_test.py (in ~/catkin_ws/src/ce_robot_sim/experiment/scripts)
+
+// To test the new feature detector node and the feature matching
+python3 test_feature_detector_match_preprocess.py <lens_id>
+
+// Create a python environment (named midas_env e.g.)
+python3 -m venv midas_env 
+source midas_env/bin/activate
+
+// To install back the torch dependency on the python environment
+python
+import torch
+print(torch.__version__)
+print(torch.cuda.is_available())
+exit()
+
+// Test the depth algorithm
+./midas_test2.py
+
+///////////////////////DEEP LEARNING PART COMMANDS///////////////////////////
+
+// Dataset collection:
+// First activate the Gazebo, the Moveit and the compositor then feature_detector using the command
+rosrun robot_sim feature_detector_node_dataset.py
+
+// stage 1 (ROS): target + 500 random poses  ->  raw.h5   (then stage 2 runs automatically)
+python3 scripts/collect_dataset.py _scene_center:="[0.0, 1.5, 0.648]" _initial_position:="[-0.1, 0.9, 1.2]" _initial_rpy:="[2.356, 0.0, 3.1416]" _output_dir:=$HOME/ce_dataset/run1
+//stage 2 alone (no ROS), e.g. to re-label with other thresholds:
+python3 scripts/build_labels.py --raw $HOME/ce_dataset/run1/raw.h5 --out $HOME/ce_dataset/run1/train.h5
+
+// If the process stopped before the end, this command to resume it
+python3 scripts/collect_datasetv2.py     _scene_center:=[0.0,1.5,0.648]     _initial_position:=[0.0,0.9,1.2]     _initial_rpy:=[2.356,0.0,3.1416]     _output_dir:=/home/justin/ce_dataset/run5     _resume:=true
+
+
+// To display the information captured for each pose (at index)
+// run at the location ~/ce_dataset
+python3 inspect_h5.py runX/raw.h5 --index 42
+python3 inspect_h5_v2.py runX/train.h5 --index 42
+
+// To truncate a .h5 file if the last images were incorrect (from index 465 to last index)
+python3 truncate_h5.py /home/justin/ce_dataset/runX/raw.h5 465
+
+// To return to the backup version:
+mv /home/justin/ce_dataset/runX/raw.h5.bak /home/justin/ce_dataset/runX/raw.h5 
+
+// To build labels for several goals in a dataset 
+python3 build_labels_multi.py \
+    --raw  /home/justin/ce_dataset/run5/raw.h5 \
+    --out  /home/justin/ce_dataset/run5/train_multi.h5 \
+    --num-goals 10 \
+    --seed 0
+    
+// To build labels for several goals across several runs in a dataset
+(at justin@justin-VirtualBox:~/catkin_ws/src/ce_robot_sim/experiment/ce_lnet/scripts$)
+python3 build_labels_multi_fixed.py     --raws /home/justin/ce_dataset/run8/raw.h5 /home/justin/ce_dataset/run9/raw.h5 /home/justin/ce_dataset/run10/raw.h5     --out  /home/justin/ce_dataset/combined_scene3/train_goals_s3.h5     --cross     --goal-spec         0:orig 0:sample:50  0:sample:100 0:sample:150 0:sample:200                0:sample:250 0:sample:300 0:sample:350 0:sample:400 0:sample:450         1:orig 1:sample:50  1:sample:100 1:sample:150 1:sample:200                1:sample:250 1:sample:300 1:sample:350 1:sample:400 1:sample:450         2:orig 2:sample:50  2:sample:100 2:sample:150 2:sample:200 2:sample:250 2:sample:300 2:sample:350 2:sample:400 2:sample:450 --materialize-images
+
+python3 build_labels_multi_fixed.py     --raws /home/justin/ce_dataset/run2/raw.h5 /home/justin/ce_dataset/run3/raw.h5 /home/justin/ce_dataset/run4/raw.h5     --out  /home/justin/ce_dataset/combined_scene1/train_goals_s1_2.h5     --cross     --goal-spec         0:sample:1 0:sample:51  0:sample:101 0:sample:151 0:sample:201 0:sample:251 0:sample:301 0:sample:351 0:sample:401 0:sample:451         1:sample:1 1:sample:51  1:sample:101 1:sample:151 1:sample:201 1:sample:251 1:sample:301 1:sample:351 1:sample:401 1:sample:451         2:sample:1 2:sample:51  2:sample:101 2:sample:151 2:sample:201 2:sample:251 2:sample:301 2:sample:351 2:sample:401 2:sample:451 --materialize-images
+
+
+// Train/use the dataset
+python train.py --data $HOME/ce_dataset/run1/train.h5 --amp --out runs/exp1     # --secant-weight / --vel-weight / --matrix-weight        # defaults: 19-lens YAML, d=2, k=7, n_select=4, 96 px
+python scripts/ros_L_node.py _checkpoint:=runs/exp1/best.pt _publish_twist:=true
